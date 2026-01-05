@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>AEROGRITT | Performance & Streetwear deportivo con propósito</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root{
+      --primary:#020617;
+      --secondary:#22c55e;
+      --accent:#0ea5e9;
+      --accent2:#f97316;
+      --bg:#020617;
+      --light:#f9fafb;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;}
+    body{background:radial-gradient(circle at top,#111827,#020617);color:var(--light);line-height:1.6;scroll-behavior:smooth;}
+    a{text-decoration:none;color:inherit;}
+
+    /* Animaciones básicas */
+    @keyframes float{
+      0%{transform:translateY(0);}
+      50%{transform:translateY(-6px);}
+      100%{transform:translateY(0);}
+    }
+    @keyframes pulse{
+      0%{box-shadow:0 0 0 0 rgba(34,197,94,.5);}
+      70%{box-shadow:0 0 0 18px rgba(34,197,94,0);}
+      100%{box-shadow:0 0 0 0 rgba(34,197,94,0);}
+    }
+    @keyframes gradientMove{
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    header{position:sticky;top:0;z-index:50;background:rgba(15,23,42,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(148,163,184,.4);}
+    .nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.8rem 1.4rem;}
+    .logo{display:flex;align-items:center;gap:.7rem;font-weight:700;letter-spacing:.18em;font-size:1rem;text-transform:uppercase;}
+    .logo img{height:34px;}
+    .logo span{color:var(--secondary);}
+    .nav-links{display:flex;gap:1.5rem;font-size:.9rem;}
+    .nav-links a{opacity:.8;transition:.2s;position:relative;}
+    .nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:2px;background:linear-gradient(90deg,var(--secondary),var(--accent));transition:.25s;}
+    .nav-links a:hover{opacity:1;color:var(--secondary);}
+    .nav-links a:hover::after{width:100%;}
+    .btn-cta{padding:.45rem .9rem;border-radius:999px;background:linear-gradient(90deg,#22c55e,#0ea5e9);font-size:.8rem;font-weight:700;color:#022c22;box-shadow:0 8px 20px rgba(34,197,94,.35);}
+
+    .hero{position:relative;overflow:hidden;}
+    .hero::before,.hero::after{
+      content:"";position:absolute;border-radius:999px;filter:blur(50px);opacity:.55;z-index:-1;
+    }
+    .hero::before{width:260px;height:260px;background:#22c55e33;top:-60px;left:-60px;}
+    .hero::after{width:280px;height:280px;background:#0ea5e933;bottom:-80px;right:-40px;}
+    .hero-inner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:2rem;align-items:center;max-width:1200px;margin:0 auto;padding:2.4rem 1.4rem 2.1rem;}
+    .eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.25em;color:#a5b4fc;margin-bottom:.5rem;}
+    .hero-copy h1{font-size:2.5rem;margin-bottom:.7rem;}
+    .hero-copy h1 span{background:linear-gradient(90deg,#22c55e,#0ea5e9);-webkit-background-clip:text;color:transparent;}
+    .hero-copy p{color:#e5e7eb;margin-bottom:1.1rem;font-size:.98rem;}
+    .hero-badges{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.1rem;font-size:.75rem;}
+    .badge{border-radius:999px;border:1px solid rgba(148,163,184,.7);padding:.25rem .7rem;background:rgba(15,23,42,.9);}
+    .badge.sun{border-color:var(--accent);color:var(--accent);}
+    .badge.dog{border-color:var(--accent2);color:var(--accent2);}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;}
+    .btn-primary{padding:.75rem 1.5rem;border-radius:999px;background:linear-gradient(90deg,#22c55e,#4ade80);color:#022c22;font-weight:800;font-size:.9rem;text-transform:uppercase;letter-spacing:.08em;animation:pulse 2.4s infinite;}
+    .btn-outline{padding:.7rem 1.2rem;border-radius:999px;border:1px solid rgba(148,163,184,.9);font-size:.85rem;background:rgba(15,23,42,.75);}
+
+    .hero-media{position:relative;}
+    .hero-card{background:radial-gradient(circle at top,#111827,#020617);border-radius:1.6rem;padding:1.4rem;border:1px solid rgba(129,140,248,.8);box-shadow:0 26px 60px rgba(15,23,42,.95);animation:float 5s ease-in-out infinite;}
+    .hero-logo{display:flex;justify-content:center;margin-bottom:.6rem;}
+    .hero-logo img{height:72px;filter:drop-shadow(0 0 16px rgba(34,197,94,.5));}
+    .hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin-top:.5rem;font-size:.72rem;}
+    .hero-item{background:rgba(15,23,42,.9);border-radius:.9rem;padding:.55rem;border:1px solid rgba(55,65,81,.85);}
+    .hero-item span{display:block;font-size:.62rem;color:#9ca3af;}
+    .hero-item strong{font-size:.82rem;}
+    .floating-tag{position:absolute;bottom:-14px;right:8px;background:linear-gradient(90deg,#f97316,#facc15);color:#111827;border-radius:999px;padding:.35rem .9rem;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;}
+
+    section{max-width:1200px;margin:0 auto;padding:2.1rem 1.4rem 1.4rem;}
+    .section-title{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.3rem;gap:1rem;}
+    .section-title h2{font-size:1.45rem;}
+    .section-title p{font-size:.86rem;color:#9ca3af;max-width:480px;}
+    .pill{font-size:.75rem;border-radius:999px;border:1px solid rgba(148,163,184,.7);padding:.25rem .7rem;color:#e5e7eb;background:rgba(2,6,23,.9);}
+
+    .catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.1rem;}
+    .product-card{background:rgba(15,23,42,.95);border-radius:1.1rem;padding:.7rem;border:1px solid rgba(55,65,81,.8);display:flex;flex-direction:column;gap:.5rem;transition:.25s;position:relative;overflow:hidden;}
+    .product-card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top,#22c55e11,transparent);opacity:0;transition:.25s;}
+    .product-card:hover{transform:translateY(-5px) scale(1.01);box-shadow:0 18px 36px rgba(0,0,0,.75);border-color:var(--accent);}
+    .product-card:hover::before{opacity:1;}
+    .product-tag{position:absolute;top:.6rem;left:.6rem;background:rgba(16,185,129,.2);color:var(--secondary);font-size:.7rem;padding:.15rem .5rem;border-radius:999px;}
+    .product-tag.sun{background:rgba(14,165,233,.2);color:var(--accent);}
+    .product-img{background:linear-gradient(135deg,#22c55e22,#0ea5e922,#f9731622);background-size:200% 200%;animation:gradientMove 10s ease infinite;border-radius:.9rem;height:170px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:#e5e7eb;}
+    .product-body h3{font-size:.95rem;}
+    .product-meta{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;color:#9ca3af;}
+    .price{font-weight:700;color:#facc15;}
+    .sizes{font-size:.7rem;}
+    .product-footer{display:flex;justify-content:space-between;align-items:center;margin-top:.2rem;font-size:.72rem;}
+    .btn-mini{font-size:.75rem;padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(148,163,184,.9);background:#020617;}
+
+    .value-grid,.wholesale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin-top:.5rem;}
+    .value-card,.wh-card{background:rgba(15,23,42,.95);border-radius:1.1rem;padding:1rem;border:1px solid rgba(55,65,81,.8);font-size:.9rem;position:relative;overflow:hidden;}
+    .value-card::after,.wh-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:40% 60% 40% 70%;background:radial-gradient(circle,var(--accent2)22%,transparent);opacity:.15;}
+    .value-card h3,.wh-card h3{font-size:1rem;margin-bottom:.4rem;}
+    .value-card ul,.wh-card ul{list-style:none;font-size:.84rem;color:#e5e7eb;margin-top:.4rem;}
+    .value-card li::before,.wh-card li::before{content:"▹ ";color:var(--secondary);}
+
+    .impact-box{margin-top:1.2rem;border-radius:1.1rem;border:1px dashed rgba(248,250,252,.8);padding:1rem;font-size:.86rem;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.9fr);gap:.8rem;align-items:center;background:rgba(15,23,42,.9);}
+    .impact-stat{font-size:1.4rem;font-weight:800;color:#facc15;}
+    .impact-tag{font-size:.72rem;border-radius:999px;border:1px solid rgba(248,250,252,.9);padding:.2rem .55rem;display:inline-block;margin-top:.3rem;}
+    .dog-row{display:flex;flex-wrap:wrap;gap:.45rem;font-size:.8rem;color:#fed7aa;}
+    .dog-icon{font-size:1.1rem;filter:drop-shadow(0 0 8px rgba(248,250,252,.6));}
+
+    .community{margin-top:1.2rem;border-radius:1rem;border:1px dashed rgba(148,163,184,.7);padding:1rem;font-size:.84rem;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;background:rgba(15,23,42,.9);}
+    .community strong{color:var(--secondary);}
+    .badges-row{display:flex;flex-wrap:wrap;gap:.4rem;font-size:.75rem;}
+
+    .footer{border-top:1px solid rgba(55,65,81,.7);padding:1.3rem 1.4rem 2.5rem;font-size:.78rem;color:#9ca3af;max-width:1200px;margin:0 auto;}
+
+    .whatsapp-float{position:fixed;right:18px;bottom:18px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:999px;padding:.6rem .9rem;display:flex;align-items:center;gap:.45rem;font-size:.8rem;color:#022c22;font-weight:700;box-shadow:0 18px 36px rgba(0,0,0,.75);z-index:60;}
+    .whatsapp-float img{width:18px;height:18px;}
+
+    @media(max-width:800px){
+      .hero-inner{grid-template-columns:1fr;padding-top:1.4rem;}
+      .hero-media{order:-1;}
+      .impact-box{grid-template-columns:1fr;}
+      .nav-links{display:none;} /* si luego quieres menú móvil, se puede añadir */
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">
+      <!-- Reemplaza src por tu archivo real -->
+      <img src="logo-aerogritt-blanco.png" alt="AEROGRITT logo">
+      <span>AEROGRITT</span>
+    </div>
+    <div class="nav-links">
+      <a href="#catalogo">Catálogo</a>
+      <a href="#valor">Propuesta</a>
+      <a href="#trazabilidad">Trazabilidad</a>
+      <a href="#mayorista">Mayorista</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#contacto" class="btn-cta">Quiero comprar</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Streetwear & performance con propósito</div>
+      <h1>Ropa deportiva <span>AEROGRITT</span> para entrenar fuerte y vivir la calle.</h1>
+      <p>AEROGRITT trae prendas originales desde Reino Unido, Estados Unidos y Colombia con diseños agresivos, protección solar en líneas colombianas y drops limitados que apoyan refugios de perros en Quito.</p>
+      <div class="hero-badges">
+        <div class="badge">Original garantizado</div>
+        <div class="badge sun">Protección solar en prendas Colombia</div>
+        <div class="badge">Personalización bajo pedido</div>
+        <div class="badge dog">% de cada compra para albergues de perros</div>
+      </div>
+      <div class="hero-actions">
+        <a href="#catalogo" class="btn-primary">Ver colecciones</a>
+        <a href="#impacto" class="btn-outline">Conoce nuestro impacto</a>
+      </div>
+    </div>
+
+    <div class="hero-media">
+      <div class="hero-card">
+        <div class="hero-logo">
+          <img src="logo-aerogritt-blanco.png" alt="AEROGRITT">
+        </div>
+        <small style="font-size:.75rem;color:#9ca3af;">Colecciones AEROGRITT</small>
+        <div class="hero-grid">
+          <div class="hero-item">
+            <span>Performance</span>
+            <strong>Buzos de compresión, medias antideslizantes y shorts técnicos</strong>
+          </div>
+          <div class="hero-item">
+            <span>Athleisure</span>
+            <strong>Hoodies, joggers y leggins para gym y calle</strong>
+          </div>
+          <div class="hero-item">
+            <span>Colombia · UPF</span>
+            <strong>Prendas con protección solar para entreno outdoor</strong>
+          </div>
+          <div class="hero-item">
+            <span>Retro & coleccionables</span>
+            <strong>Camisetas de clubes y selecciones en stock limitado</strong>
+          </div>
+        </div>
+      </div>
+      <div class="floating-tag">Entrena duro · Ayuda perros de Quito</div>
+    </div>
+  </div>
+</section>
+
+<section id="catalogo">
+  <div class="section-title">
+    <div>
+      <h2>Catálogo AEROGRITT</h2>
+      <p>Combinamos vibes de tiendas de camisetas clásicas y de fitness mayorista: colecciones pequeñas, rotativas y con detalles de diseño que se sienten de alto rendimiento.</p>
+    </div>
+    <span class="pill">Ejemplo · reemplaza con tu stock real</span>
+  </div>
+
+  <div class="catalog-grid">
+    <article class="product-card">
+      <span class="product-tag sun">Colombia · UPF</span>
+      <div class="product-img">
+        Camiseta running con protección solar (imagen libre)
+      </div>
+      <div class="product-body">
+        <h3>Camiseta running AEROGRITT Colombia</h3>
+        <div class="product-meta">
+          <span class="price">$32.90</span>
+          <span class="sizes">S–XL</span>
+        </div>
+        <div class="product-footer">
+          <button class="btn-mini">Ver detalles</button>
+          <small>Tejido ligero · protección solar para entrenar al aire libre</small>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <span class="product-tag">Performance</span>
+      <div class="product-img">
+        Buzo compresión negro (imagen libre)
+      </div>
+      <div class="product-body">
+        <h3>Buzo compresión AEROGRITT Night</h3>
+        <div class="product-meta">
+          <span class="price">$29.90</span>
+          <span class="sizes">S–XL</span>
+        </div>
+        <div class="product-footer">
+          <button class="btn-mini">Ver detalles</button>
+          <small>Secado rápido · ideal para gym y campo</small>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <span class="product-tag">Athleisure</span>
+      <div class="product-img">
+        Hoodie negro con logo AEROGRITT (imagen libre)
+      </div>
+      <div class="product-body">
+        <h3>Hoodie AEROGRITT Blockcore</h3>
+        <div class="product-meta">
+          <span class="price">$44.90</span>
+          <span class="sizes">M–XL</span>
+        </div>
+        <div class="product-footer">
+          <button class="btn-mini">Ver detalles</button>
+          <small>Perfecto para calle, partido y viaje</small>
+        </div>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <span class="product-tag">Retro</span>
+      <div class="product-img">
+        Camiseta clásica club europeo (imagen libre)
+      </div>
+      <div class="product-body">
+        <h3>Camiseta retro edición limitada</h3>
+        <div class="product-meta">
+          <span class="price">$89.90</span>
+          <span class="sizes">M–XL</span>
+        </div>
+        <div class="product-footer">
+          <button class="btn-mini">Ver detalles</button>
+          <small>Original importada · 1–2 unidades por talla</small>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="valor">
+  <div class="section-title">
+    <div>
+      <h2>Propuesta de valor</h2>
+      <p>AEROGRITT mezcla indumentaria original, experiencia de compra cuidada y un impacto social real en refugios de perros, conectando tu pasión por el deporte con causas que importan.</p>
+    </div>
+    <span class="pill">Originalidad · Experiencia · Propósito</span>
+  </div>
+
+  <div class="value-grid">
+    <article class="value-card">
+      <h3>Productos 100 % originales</h3>
+      <p>Trabajamos con proveedores en Reino Unido, Estados Unidos y Colombia para ofrecer catálogos amplios y precios competitivos en ropa deportiva y casual.</p>
+      <ul>
+        <li>Camisetas retro y actuales de clubes y selecciones</li>
+        <li>Buzos de compresión, medias antideslizantes y shorts</li>
+        <li>Hoodies, joggers y leggins estilo athleisure / blockcore</li>
+      </ul>
+    </article>
+
+    <article class="value-card">
+      <h3>Protección solar & performance</h3>
+      <p>La línea AEROGRITT Colombia incluye piezas con protección solar pensadas para entrenar en altura y bajo sol fuerte, con tejidos ligeros y respirables.</p>
+      <ul>
+        <li>Prendas con tecnología UPF ideales para running y fútbol</li>
+        <li>Secado rápido y control de humedad</li>
+        <li>Diseños agresivos que combinan con calle y gym</li>
+      </ul>
+    </article>
+
+    <article class="value-card">
+      <h3>Experiencia y personalización</h3>
+      <p>Acompañamos tu compra con asesoría por WhatsApp, recomendaciones de talla y personalización con nombre, número, parches y códigos QR.</p>
+      <ul>
+        <li>Fotos y videos reales del producto antes de comprar</li>
+        <li>Guías de cuidado y entrenamiento enviadas por QR</li>
+        <li>Programa de fidelización y drops exclusivos para la comunidad</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="trazabilidad">
+  <div class="section-title">
+    <div>
+      <h2>Trazabilidad de nuestras prendas</h2>
+      <p>Queremos que sepas exactamente de dónde viene lo que vistes: desde el país de origen hasta el momento en que llega a tus manos.</p>
+    </div>
+    <span class="pill">Transparencia total</span>
+  </div>
+
+  <div class="value-grid">
+    <article class="value-card">
+      <h3>Origen y proveedores</h3>
+      <p>Trabajamos con proveedores verificados en Reino Unido, Estados Unidos y Colombia, que garantizan ropa deportiva original y certificaciones de calidad.</p>
+      <ul>
+        <li>Cada prenda incluye etiqueta con país de origen y proveedor</li>
+        <li>Registramos lote, fecha de compra y canal de importación</li>
+        <li>Usamos códigos QR para que veas la historia de tu prenda</li>
+      </ul>
+    </article>
+
+    <article class="value-card">
+      <h3>Ruta hasta Ecuador</h3>
+      <p>Desde la fábrica o tienda oficial hasta nuestro almacén, seguimos el recorrido de cada lote para asegurar originalidad y buen manejo logístico.</p>
+      <ul>
+        <li>Control de número de guía y transportista en cada envío</li>
+        <li>Verificación visual de etiquetas, telas y acabados</li>
+        <li>Registro interno por prenda para reclamos o garantía</li>
+      </ul>
+    </article>
+
+    <article class="value-card">
+      <h3>Para ti como cliente</h3>
+      <p>Escaneando el QR del empaque puedes revisar origen, cuidados y recomendaciones de uso de tu prenda AEROGRITT.</p>
+      <ul>
+        <li>Ficha técnica digital con composición y cuidados</li>
+        <li>Información si la prenda tiene protección solar o tecnología especial</li>
+        <li>Datos de la donación asociada a tu compra</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="impacto">
+  <div class="section-title">
+    <div>
+      <h2>Impacto social: perros de Quito</h2>
+      <p>Cada compra AEROGRITT mueve más que tu outfit: un porcentaje se destina a albergues y fundaciones que rescatan perros en Quito y otras ciudades del país.</p>
+    </div>
+    <span class="pill">% de tu compra con propósito</span>
+  </div>
+
+  <div class="impact-box">
+    <div>
+      <p><strong>Entrena, luce brutal y salva vidas.</strong> Con cada prenda que compras, aportas a comida, medicinas y esterilizaciones para perros rescatados.</p>
+      <div class="dog-row">
+        <span class="dog-icon">🐾</span>
+        <span>Apoyo a varios albergues de perros en Quito y proyectos de rescate independientes.</span>
+      </div>
+    </div>
+    <div>
+      <div class="impact-stat">X&nbsp;%</div>
+      <p>Porcentaje de cada venta destinado a causas animales (define aquí el % exacto que usarás).</p>
+      <span class="impact-tag">Transparencia: compartimos reportes en redes</span>
+    </div>
+  </div>
+
+  <div class="community">
+    <div>
+      <strong>Únete a la manada AEROGRITT.</strong> Recibe noticias de nuevos drops y reportes del impacto generado gracias a tus compras.
+    </div>
+    <div class="badges-row">
+      <span class="badge dog">Historias de adopción</span>
+      <span class="badge">Eventos deportivos con causa</span>
+      <span class="badge">Descuentos para quienes donan</span>
+    </div>
+  </div>
+</section>
+
+<section id="mayorista">
+  <div class="section-title">
+    <div>
+      <h2>Mayorista & B2B</h2>
+      <p>Soluciones para gimnasios, clubes, tiendas y creadores que quieren colecciones AEROGRITT originales sin comprar miles de unidades.</p>
+    </div>
+    <span class="pill">Pedidos desde 10 unidades</span>
+  </div>
+
+  <div class="wholesale-grid">
+    <article class="wh-card">
+      <h3>Gimnasios y clubes</h3>
+      <ul>
+        <li>Equipaciones completas y prendas performance con protección solar</li>
+        <li>Hoodies y joggers para staff y entrenadores</li>
+        <li>Beneficios por compras recurrentes</li>
+      </ul>
+    </article>
+
+    <article class="wh-card">
+      <h3>Tiendas y emprendedores</h3>
+      <ul>
+        <li>Lotes pequeños de camisetas retro y athleisure</li>
+        <li>Etiquetas y empaques con tu marca (OEM)</li>
+        <li>Acompañamiento en importación simplificada hacia Ecuador</li>
+      </ul>
+    </article>
+
+    <article class="wh-card">
+      <h3>Creadores & comunidades</h3>
+      <ul>
+        <li>Merch personalizado AEROGRITT para tu comunidad o equipo</li>
+        <li>Lanzamientos por cápsulas con mínimos bajos</li>
+        <li>Diseño de uniformes y piezas especiales</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="contacto">
+  <div class="section-title">
+    <div>
+      <h2>Contacto y pedidos</h2>
+      <p>Cuéntanos qué estás buscando y te respondemos rápido por WhatsApp: prenda individual, outfit completo o pedido mayorista.</p>
+    </div>
+    <span class="pill">Atención 1 a 1</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem;">
+    <form style="background:rgba(15,23,42,.95);border-radius:1.1rem;padding:1rem;border:1px solid rgba(55,65,81,.8);">
+      <label>Nombre completo<br>
+        <input type="text" name="nombre" required
+          style="width:100%;margin:.3rem 0 .7rem;border-radius:.6rem;border:1px solid rgba(75,85,99,.9);padding:.45rem .6rem;background:#020617;color:#e5e7eb;">
+      </label>
+      <label>Correo electrónico<br>
+        <input type="email" name="email" required
+          style="width:100%;margin:.3rem 0 .7rem;border-radius:.6rem;border:1px solid rgba(75,85,99,.9);padding:.45rem .6rem;background:#020617;color:#e5e7eb;">
+      </label>
+      <label>¿Qué estás buscando?<br>
+        <select name="tipo"
+          style="width:100%;margin:.3rem 0 .7rem;border-radius:.6rem;border:1px solid rgba(75,85,99,.9);padding:.45rem .6rem;background:#020617;color:#e5e7eb;">
+          <option value="unidad">Prenda individual</option>
+          <option value="outfit">Outfit completo</option>
+          <option value="mayorista">Pedido mayorista</option>
+        </select>
+      </label>
+      <label>Mensaje<br>
+        <textarea name="mensaje" rows="4"
+          style="width:100%;margin:.3rem 0 .7rem;border-radius:.6rem;border:1px solid rgba(75,85,99,.9);padding:.45rem .6rem;background:#020617;color:#e5e7eb;"></textarea>
+      </label>
+      <button type="submit" class="btn-primary" style="width:100%;margin-top:.4rem;">Enviar consulta</button>
+    </form>
+
+    <div style="font-size:.9rem;color:#e5e7eb;">
+      <p><strong>Canales de atención</strong></p>
+      <p>WhatsApp: +593 XX XXX XXXX</p>
+      <p>Instagram: @aerogritt (ejemplo)</p>
+      <p>Ciudad: Quito – Ibarra – Tulcán, envíos a todo Ecuador.</p>
+      <p style="margin-top:.7rem;"><strong>Horarios:</strong> Lunes a sábado, 09h00 a 20h00.</p>
+      <p style="margin-top:.7rem;">Si buscas una camiseta específica o un outfit completo, envíanos referencia o foto y buscamos la mejor opción para ti.</p>
+    </div>
+  </div>
+</section>
+
+<section id="postventa">
+  <div class="section-title">
+    <div>
+      <h2>Servicio postventa AEROGRITT</h2>
+      <p>No termina cuando pagas: te acompañamos en el cuidado de tu prenda, cambios de talla y seguimiento del impacto social que generaste.</p>
+    </div>
+    <span class="pill">Soporte después de tu compra</span>
+  </div>
+
+  <div class="value-grid">
+    <article class="value-card">
+      <h3>Cambios y garantías</h3>
+      <ul>
+        <li>Cambios de talla dentro de los primeros X días (prenda sin uso)</li>
+        <li>Revisión de autenticidad si tienes dudas sobre tu producto</li>
+        <li>Atención rápida por WhatsApp para cualquier reclamo</li>
+      </ul>
+    </article>
+
+    <article class="value-card">
+      <h3>Cuidado & rendimiento</h3>
+      <ul>
+        <li>Guía de lavado y uso enviada por código QR en el empaque</li>
+        <li>Tips para alargar la vida útil de tus prendas deportivas</li>
+        <li>Recomendaciones para usar la protección solar de las prendas Colombia</li>
+      </ul>
+    </article>
+
+    <article class="value-card">
+      <h3>Seguimiento del impacto</h3>
+      <ul>
+        <li>Reportes periódicos en redes de las donaciones a albergues</li>
+        <li>Invitaciones a eventos y campañas con refugios de perros</li>
+        <li>Beneficios para clientes que recomiendan y comparten AEROGRITT</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>© 2026 AEROGRITT · Performance & streetwear deportivo con impacto social en refugios de perros.</p>
+  <p>Entrena con actitud. Viste diferente. Cambia el mundo de un perro a la vez.</p>
+</footer>
+
+<!-- Botón flotante de WhatsApp: cambia el número por el tuyo -->
+<a href="https://wa.me/593XXXXXXXXX" class="whatsapp-float" target="_blank" rel="noopener">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+  <span>Escríbenos por WhatsApp</span>
+</a>
+
+</body>
+</html>
